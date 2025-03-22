@@ -5,12 +5,6 @@ export default function LandingPage() {
 		<div className="min-h-screen bg-background text-foreground">
 			<header className="flex justify-between items-center px-6 py-4 border-b border-border">
 				<h1 className="text-2xl font-bold">VibeGen</h1>
-				<a
-					href="/login"
-					className="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:opacity-90 transition"
-				>
-					Sign In
-				</a>
 			</header>
 
 			<main className="px-6 py-20 text-center max-w-3xl mx-auto">
@@ -22,9 +16,9 @@ export default function LandingPage() {
 					biological simulations using simple, intuitive language. No MATLAB. No
 					setup. Just vibes.
 				</p>
-				<div className="mb-8">
+				<div className="space-y-4 text-center mx-auto">
+					<h3 className="text-xl font-semibold mb-2">Start Simulating</h3>
 					<SignIn />
-					Start Simulating
 				</div>
 			</main>
 

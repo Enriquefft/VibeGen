@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -13,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 export default function SignIn() {
 	return (
-		<Card className="max-w-md">
+		<Card className="max-w-md mx-auto">
 			<CardHeader>
 				<CardTitle className="text-lg md:text-xl">Sign In</CardTitle>
 				<CardDescription className="text-xs md:text-sm">
