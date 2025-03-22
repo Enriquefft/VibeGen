@@ -1,3 +1,5 @@
+import SignIn from "@/components/sign-in";
+
 export default function LandingPage() {
 	return (
 		<div className="min-h-screen bg-background text-foreground">
@@ -20,13 +22,10 @@ export default function LandingPage() {
 					biological simulations using simple, intuitive language. No MATLAB. No
 					setup. Just vibes.
 				</p>
-
-				<a
-					href="/login"
-					className="bg-accent text-accent-foreground px-6 py-3 rounded-2xl font-medium text-lg shadow hover:brightness-110 transition"
-				>
+				<div className="mb-8">
+					<SignIn />
 					Start Simulating
-				</a>
+				</div>
 			</main>
 
 			<section className="bg-muted py-16 px-6">
