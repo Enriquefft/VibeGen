@@ -12,11 +12,16 @@ export const env = createEnv({
 		// biome-ignore lint/style/useNamingConvention: <explanation>
 		DRIZZLE_DATABASE_URL: z.string().url(),
 		// biome-ignore lint/style/useNamingConvention: <explanation>
-		// biome-ignore lint/complexity/useLiteralKeys: <explanation>
 		BETTER_AUTH_URL: z
 			.string()
 			.default(url)
 			.refine((value) => value !== ""),
+		// biome-ignore lint/style/useNamingConvention: <explanation>
+		GITHUB_CLIENT_ID: z.string(),
+		// biome-ignore lint/style/useNamingConvention: <explanation>
+		GITHUB_CLIENT_SECRET: z.string(),
+		// biome-ignore lint/style/useNamingConvention: <explanation>
+		OPENAI_API_KEY: z.string(),
 	},
 	client: {
 		// biome-ignore lint/style/useNamingConvention: <explanation>
@@ -24,14 +29,17 @@ export const env = createEnv({
 	},
 	runtimeEnv: {
 		// biome-ignore lint/style/useNamingConvention: <explanation>
-		// biome-ignore lint/complexity/useLiteralKeys: <explanation>
 		NEXT_PUBLIC_PROJECT_NAME: process.env["NEXT_PUBLIC_PROJECT_NAME"],
 		// biome-ignore lint/style/useNamingConvention: <explanation>
-		// biome-ignore lint/complexity/useLiteralKeys: <explanation>
 		DRIZZLE_DATABASE_URL: process.env["DRIZZLE_DATABASE_URL"],
 		// biome-ignore lint/style/useNamingConvention: <explanation>
-		// biome-ignore lint/complexity/useLiteralKeys: <explanation>
 		BETTER_AUTH_URL: process.env["BETTER_AUTH_URL"],
+		// biome-ignore lint/style/useNamingConvention: <explanation>
+		GITHUB_CLIENT_ID: process.env["GITHUB_CLIENT_ID"],
+		// biome-ignore lint/style/useNamingConvention: <explanation>
+		GITHUB_CLIENT_SECRET: process.env["GITHUB_CLIENT_SECRET"],
+		// biome-ignore lint/style/useNamingConvention: <explanation>
+		OPENAI_API_KEY: process.env["OPENAI_API_KEY"],
 	},
 	emptyStringAsUndefined: false,
 });

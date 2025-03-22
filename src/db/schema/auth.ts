@@ -1,6 +1,11 @@
-import { boolean, text, timestamp } from "drizzle-orm/pg-core";
-
+import { text, timestamp, boolean, varchar } from "drizzle-orm/pg-core";
+import { z } from "zod";
 import { schema } from "./schema";
+
+export const roles = ["user", "admin"] as const;
+export const roleSchema = z.enum(roles);
+export type Role = z.infer<typeof roleSchema>;
+const role = varchar("role", { length: 9 }).$type<Role>();
 
 export const user = schema.table("user", {
 	id: text("id").primaryKey(),
@@ -10,6 +15,7 @@ export const user = schema.table("user", {
 	image: text("image"),
 	createdAt: timestamp("created_at").notNull(),
 	updatedAt: timestamp("updated_at").notNull(),
+	role,
 });
 
 export const session = schema.table("session", {
@@ -50,4 +56,59 @@ export const verification = schema.table("verification", {
 	expiresAt: timestamp("expires_at").notNull(),
 	createdAt: timestamp("created_at"),
 	updatedAt: timestamp("updated_at"),
+});
+
+// === App-Specific Schema ===
+
+export const project = schema.table("project", {
+	id: text("id").primaryKey(),
+	name: text("name").notNull(),
+	description: text("description"),
+	createdBy: text("created_by").references(() => user.id),
+	createdAt: timestamp("created_at").notNull(),
+	updatedAt: timestamp("updated_at").notNull(),
+});
+
+export const member = schema.table("member", {
+	id: text("id").primaryKey(),
+	projectId: text("project_id")
+		.notNull()
+		.references(() => project.id, { onDelete: "cascade" }),
+	userId: text("user_id")
+		.notNull()
+		.references(() => user.id, { onDelete: "cascade" }),
+	role: text("role").notNull(), // e.g. "admin", "editor", "viewer"
+	createdAt: timestamp("created_at").notNull(),
+});
+
+export const template = schema.table("template", {
+	id: text("id").primaryKey(),
+	title: text("title").notNull(),
+	description: text("description"),
+	code: text("code").notNull(),
+	createdBy: text("created_by").references(() => user.id),
+	createdAt: timestamp("created_at").notNull(),
+});
+
+export const simulation = schema.table("simulation", {
+	id: text("id").primaryKey(),
+	name: text("name").notNull(),
+	description: text("description"),
+	code: text("code").notNull(),
+	projectId: text("project_id").references(() => project.id),
+	createdBy: text("created_by").references(() => user.id),
+	result: text("result"), // e.g. JSON stringified output
+	createdAt: timestamp("created_at").notNull(),
+	updatedAt: timestamp("updated_at").notNull(),
+});
+
+export const simulationVersion = schema.table("simulation_version", {
+	id: text("id").primaryKey(),
+	simulationId: text("simulation_id")
+		.notNull()
+		.references(() => simulation.id, { onDelete: "cascade" }),
+	code: text("code").notNull(),
+	message: text("message"), // optional commit-like message
+	createdBy: text("created_by").references(() => user.id),
+	createdAt: timestamp("created_at").notNull(),
 });
