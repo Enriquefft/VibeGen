@@ -19,7 +19,7 @@ export async function generateSimulation(prompt: string): Promise<string> {
 				content: prompt,
 			},
 		],
-		temperature: 0.7,
+		temperature: 0,
 	});
 
 	return res.choices[0]?.message.content ?? "// No response generated.";

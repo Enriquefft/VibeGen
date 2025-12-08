@@ -17,7 +17,7 @@ export async function runSimulation(
 				content: code,
 			},
 		],
-		temperature: 0.7,
+		temperature: 0,
 	});
 	const result = res.choices[0]?.message.content ?? "Unable to run the code";
 
